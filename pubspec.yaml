@@ -1,0 +1,17 @@
+name: receipt_kit
+description: "Delivered and seen, as messengers show them, for any app and any backend: a message is seen when over half of it is on screen (a chat or a list's row), delivered when it reaches the phone; each told only further than before, the seen ones a moment later in one write per room; one shared listener for each partner whose message is on screen (Receipts.i, ReceiptBuilder). The backend is the app's, behind ReceiptRemote."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.13.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  visibility_detector: ^0.4.0+2
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
