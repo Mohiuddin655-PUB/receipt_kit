@@ -6,7 +6,7 @@ Delivered and seen, as messengers show them, for any app and any backend.
   row; not only when a chat opens. Told `tellAfter` later, the furthest of each room in one write, and only further
   than the backend already has (`Receipts.heard`).
 - Delivered: `Receipts.i.delivered(room, seq)` when a room reaches the phone; told with seen's timer, left out when
-  seen covers it, and only further than before, across launches too with a `ReceiptStore`.
+  seen covers it, and only further than before.
 - Both ways, as messengers do: with `allowed(room)` false the others aren't told what the user saw, and the user is
   shown no further than delivered.
 - One shared listener for each partner whose message is on screen, closed `unwatchGrace` after the last, and none once
@@ -14,7 +14,7 @@ Delivered and seen, as messengers show them, for any app and any backend.
   enough when seen already comes that way and delivered isn't shown.
 
 ```dart
-Receipts.init(ReceiptConfig(remote: myRemote, store: myStore, allowed: (room) => settings.readReceipts, allowedChanges: settings));
+Receipts.init(ReceiptConfig(remote: myRemote, allowed: (room) => settings.readReceipts, allowedChanges: settings));
 Receipts.i.start(uid);    // signed in
 Receipts.i.stop();        // logout
 

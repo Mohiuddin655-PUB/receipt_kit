@@ -9,5 +9,4 @@ export 'src/receipt.dart';
 export 'src/receipt_builder.dart';
 export 'src/receipt_config.dart';
 export 'src/receipt_remote.dart';
-export 'src/receipt_store.dart';
 export 'src/receipts.dart';

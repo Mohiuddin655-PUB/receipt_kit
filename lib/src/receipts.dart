@@ -37,7 +37,7 @@ class Receipts {
   /// How far the user has seen each room, as the backend has it or was told.
   final _seen = <String, int>{};
 
-  /// How far each room is on this phone, as the backend was told (kept in [ReceiptConfig.store] across launches).
+  /// How far each room is on this phone, as the backend was told.
   final _delivered = <String, int>{};
 
   /// Seen and delivered, still to tell: the furthest of each room.
@@ -59,8 +59,6 @@ class Receipts {
     if (uid.isEmpty || uid == _uid) return;
     if (_uid.isNotEmpty) stop();
     _uid = uid;
-    // What earlier launches told: not told again.
-    _delivered.addAll(_config.store?.delivered(uid) ?? const {});
   }
 
   /// Signed out: nothing more is told, nothing kept. What still waits is dropped (the next login sees it again).
@@ -129,11 +127,9 @@ class Receipts {
         },
       );
     }
-    var changed = false;
     for (final MapEntry(key: room, value: seq) in delivered.entries) {
       final before = _delivered[room] ?? 0;
       if (!_raise(_delivered, room, seq)) continue;
-      changed = true;
       _write(
         ReceiptErrors.delivered,
         () => _config.remote.delivered(uid, room, seq),
@@ -142,16 +138,6 @@ class Receipts {
         },
       );
     }
-    if (changed || seen.isNotEmpty) _keep(uid);
-  }
-
-  /// What was told, for the next launch: the newest [ReceiptConfig.keptRooms] rooms only.
-  void _keep(String uid) {
-    final store = _config.store;
-    if (store == null) return;
-    final rooms = _delivered.entries.toList();
-    final kept = rooms.length > _config.keptRooms ? rooms.sublist(rooms.length - _config.keptRooms) : rooms;
-    store.keepDelivered(uid, Map.fromEntries(kept));
   }
 
   /// [partner]'s receipt in [room] as last heard, without listening.
@@ -166,10 +152,7 @@ class Receipts {
   /// [map]'s [room] moved on to [seq]; false when it was there already.
   static bool _raise(Map<String, int> map, String room, int seq) {
     if (seq <= (map[room] ?? 0)) return false;
-    // Last in the map: the newest kept when it is cut.
-    map
-      ..remove(room)
-      ..[room] = seq;
+    map[room] = seq;
     return true;
   }
 
