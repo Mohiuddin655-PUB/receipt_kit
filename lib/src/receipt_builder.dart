@@ -137,6 +137,11 @@ class _ReceiptBuilderState extends State<ReceiptBuilder> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      VisibilityDetector(key: _key, onVisibilityChanged: _visibilityChanged, child: widget.builder(context, _status, widget.child));
+  Widget build(BuildContext context) {
+    final built = widget.builder(context, _status, widget.child);
+    return _settled ? built : VisibilityDetector(key: _key, onVisibilityChanged: _visibilityChanged, child: built);
+  }
+
+  /// Nothing left to do on screen: someone else's already seen, or the user's own already shown Seen (neither goes back).
+  bool get _settled => widget.seq > 0 && (widget.mine ? _status == ReceiptStatus.seen : widget.seq <= Receipts.i.seenUpTo(widget.room));
 }

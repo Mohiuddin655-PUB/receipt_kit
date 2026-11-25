@@ -107,10 +107,9 @@ class Receipts {
     _tell = null;
     final uid = _uid;
     // Away: seen waits for the app to be in front again (onResume); delivered goes now.
-    final seen = _inFront ? {..._toSee} : const <String, int>{};
-    for (final room in seen.keys) {
-      _toSee.remove(room);
-    }
+    final inFront = _inFront;
+    final seen = inFront ? {..._toSee} : const <String, int>{};
+    if (inFront) _toSee.clear();
     final delivered = {..._toDeliver};
     _toDeliver.clear();
     for (final MapEntry(key: room, value: seq) in seen.entries) {
@@ -139,6 +138,9 @@ class Receipts {
       );
     }
   }
+
+  /// How far the user has seen [room], as the backend has it or was told.
+  int seenUpTo(String room) => _seen[room] ?? 0;
 
   /// [partner]'s receipt in [room] as last heard, without listening.
   ValueListenable<Receipt> receiptOf(String room, String partner) => _watches.valueOf(room, partner);
